@@ -11,30 +11,27 @@ app.use(express.json());
 
 //  PUBLIC API routes
 
-app.get("/" , (req , res) => {
-    console.log(`requested from ${req.path}`)
-    res.json({
-        "msg" :"hello from server "
-    })
-})
+app.get("/", (req, res) => {
+  console.log(`requested from ${req.path}`);
+  res.json({
+    msg: "hello from server ",
+  });
+});
 
-// Api for login and sign up 
+// Api for login and sign up
 app.use("/api", userrouter);
 
-app.use(protect) // middle ware for authorization 
-// below all rotes are private 
+app.use(protect); // middle ware for authorization
+// below all rotes are private
 
-app.get("/profile" , (req , res) => {
-    console.log(`requested from ${req.path}`)
-    res.json({
-        id: req.user._id,
-        name: req.user.name,
-        email: req.user.email,
-        role: req.user.role,
-    })
-})
-
-
+app.get("/profile", (req, res) => {
+  console.log(`requested from ${req.path}`);
+  res.json({
+    id: req.user._id,
+    name: req.user.name,
+    email: req.user.email,
+    role: req.user.role,
+  });
+});
 
 export default app;
-
